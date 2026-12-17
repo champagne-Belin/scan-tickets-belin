@@ -321,7 +321,9 @@ $('send').onclick = async () => {
   try {
     const rep = await appel({ action: 'envoyer', filename: nom, data: await buildPdf() });
     if (sid !== session) return;
-    if (rep.trim() !== 'OK') { localStorage.removeItem('cle'); CLE = ''; throw new Error('code secret refusé'); }
+    const ok = rep.trim();
+    if (ok === 'KO') { localStorage.removeItem('cle'); CLE = ''; throw new Error('code secret refusé'); }
+    if (ok !== 'OK') throw new Error('réponse inattendue, le code est conservé');
     setStatus('✅ Envoyé : ' + nom, 'ok');
     ['preview', 'actions', 'form', 'annuler'].forEach(id => $(id).style.display = 'none');
   } catch (err) {
