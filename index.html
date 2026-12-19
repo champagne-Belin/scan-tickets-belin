@@ -20,6 +20,8 @@
   input[type=file] { display:none; }
   #preview { width:100%; max-height:46vh; object-fit:contain; border-radius:10px; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.15); display:none; }
   #status { text-align:center; min-height:24px; font-size:16px; }
+  #status.ok { background:#dff3e4; border-radius:12px; padding:16px; font-size:20px; font-weight:600; }
+  #status.ko { background:#fbe3e1; border-radius:12px; padding:14px; }
   .ok { color:#1d7a3a; } .ko { color:#b3261e; }
   .row { display:flex; gap:10px; } .row > * { flex:1; }
   #cropbox { display:none; flex-direction:column; gap:10px; }
@@ -32,8 +34,9 @@
 </style>
 </head>
 <body>
-<header>🍾 Scan tickets — Passerelle <small style="opacity:.6">v7</small></header>
+<header>🍾 Scan tickets — Passerelle <small style="opacity:.6">v8</small></header>
 <main>
+  <div id="status"></div>
   <label class="btn primary" for="cam">📷 Photographier un ticket</label>
   <input id="cam" type="file" accept="image/*" capture="environment">
   <label class="btn ghost" for="gal">🖼️ Choisir une photo existante</label>
@@ -68,7 +71,6 @@
 
   <button class="send" id="send" disabled>Envoyer vers SharePoint</button>
   <button class="ghost" id="annuler" style="display:none">✖ Annuler ce ticket</button>
-  <div id="status"></div>
   <button class="ghost" id="maj" style="font-size:15px;padding:12px">🔄 Mettre à jour l'appli</button>
 </main>
 
@@ -328,7 +330,7 @@ $('send').onclick = async () => {
     const ok = rep.trim();
     if (ok === 'KO' || ok === 'Accepted') { localStorage.removeItem('cle'); CLE = ''; throw new Error('code secret refusé'); }
     if (ok !== 'OK') throw new Error('réponse inattendue, le code est conservé');
-    setStatus('✅ Envoyé : ' + nom, 'ok');
+    setStatus('✅ Ticket transmis : ' + nom, 'ok'); window.scrollTo(0, 0); try { navigator.vibrate && navigator.vibrate(200); } catch (_) {}
     ['preview', 'actions', 'form', 'annuler'].forEach(id => $(id).style.display = 'none');
   } catch (err) {
     if (sid !== session) return;
