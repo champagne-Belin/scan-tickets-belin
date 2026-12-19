@@ -32,10 +32,12 @@
 </style>
 </head>
 <body>
-<header>🍾 Scan tickets — Passerelle <small style="opacity:.6">v6</small></header>
+<header>🍾 Scan tickets — Passerelle <small style="opacity:.6">v7</small></header>
 <main>
   <label class="btn primary" for="cam">📷 Photographier un ticket</label>
   <input id="cam" type="file" accept="image/*" capture="environment">
+  <label class="btn ghost" for="gal">🖼️ Choisir une photo existante</label>
+  <input id="gal" type="file" accept="image/*">
 
   <!-- Étape 1 : cadrage -->
   <div id="cropbox">
@@ -296,7 +298,7 @@ $('mode').onclick = () => { bw = !bw; $('mode').textContent = bw ? 'Noir et blan
 $('recadrer').onclick = showCrop;
 
 // ---------- Photo ----------
-$('cam').addEventListener('change', async e => {
+const surPhoto = async e => {
   const f = e.target.files[0]; if (!f) return;
   session++; $('annuler').style.display = 'block';
   setStatus('Chargement de la photo…');
@@ -310,7 +312,9 @@ $('cam').addEventListener('change', async e => {
   corners = detectCorners();
   setStatus('Cadrage automatique…');
   valider();   // tout est automatique ; « Recadrer » permet de corriger à la main
-});
+};
+$('cam').addEventListener('change', surPhoto);
+$('gal').addEventListener('change', surPhoto);
 
 // ---------- Envoi ----------
 $('send').onclick = async () => {
