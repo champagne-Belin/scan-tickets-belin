@@ -34,7 +34,7 @@
 </style>
 </head>
 <body>
-<header>🍾 Scan tickets — Passerelle <small style="opacity:.6">v8</small></header>
+<header>🍾 Scan tickets — Passerelle <small style="opacity:.6">v9</small></header>
 <main>
   <div id="status"></div>
   <label class="btn primary" for="cam">📷 Photographier un ticket</label>
@@ -328,8 +328,8 @@ $('send').onclick = async () => {
     const rep = await appel({ action: 'envoyer', filename: nom, data: await buildPdf() });
     if (sid !== session) return;
     const ok = rep.trim();
-    if (ok === 'KO' || ok === 'Accepted') { localStorage.removeItem('cle'); CLE = ''; throw new Error('code secret refusé'); }
-    if (ok !== 'OK') throw new Error('réponse inattendue, le code est conservé');
+    if (ok === 'KO') { localStorage.removeItem('cle'); CLE = ''; throw new Error('code secret refusé'); }
+    if (ok !== 'OK' && ok !== 'Accepted') throw new Error('réponse inattendue, le code est conservé');
     setStatus('✅ Ticket transmis : ' + nom, 'ok'); window.scrollTo(0, 0); try { navigator.vibrate && navigator.vibrate(200); } catch (_) {}
     ['preview', 'actions', 'form', 'annuler'].forEach(id => $(id).style.display = 'none');
   } catch (err) {
